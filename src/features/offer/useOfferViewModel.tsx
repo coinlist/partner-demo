@@ -289,8 +289,9 @@ function mapOfferUiState(
         id: opt.id,
         slug: opt.slug.toString(),
       }));
+      // An offer without markets has no token of its own to look up.
       const tokenMetadata =
-        registry && offerDetail.type !== 'centrifuge::whitelist'
+        registry && 'markets' in offerDetail
           ? TokenRegistrySnapshot.forOffer(registry, offerDetail)
           : null;
       return {
