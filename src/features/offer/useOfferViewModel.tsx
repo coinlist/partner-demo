@@ -81,8 +81,9 @@ export type OfferUiState =
       /** The side last continued with, so Back from checkout keeps it. */
       lastSide: OrderBookSide;
       /**
-       * The offer when it settles asynchronously and so has orders to claim
-       * later, `null` for one that settles in the purchase itself.
+       * The offer when it settles asynchronously and so has orders to show
+       * until they settle: claims for a vault or a sale, open sells for
+       * PAXGy. `null` for one that settles in the purchase itself.
        */
       claimableOffer: AsyncOfferDetail | null;
     };
@@ -122,8 +123,8 @@ export type OfferCheckoutState =
       side: OrderBookSide;
       /**
        * The option the page shows as selected: the user's pick, otherwise the
-       * offer's first. Token sales, Ondo swaps and Centrifuge vaults all send
-       * it with the order. An offer with no options has nothing to order, so
+       * offer's first. Token sales, Ondo swaps, Centrifuge vaults, and PAXGy
+       * all send it with the order. An offer with no options has nothing to order, so
        * the checkout stays closed.
        */
       optionId: OfferOptionId;

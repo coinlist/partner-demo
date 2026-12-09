@@ -47,7 +47,8 @@ export function OfferRequirementsCard({
   const selectedOption = options.find((opt) => opt.id === selectedOptionId);
   const showRequirements = !hasChoice || confirmed;
   // The SDK's token-sale claim has no check for a wallet session, which would
-  // read as an error card, so a wallet session claims on a vault only.
+  // read as an error card, and PAXGy trades for CoinList users only, so a
+  // wallet session claims on a vault only.
   const showClaim =
     claimableOffer &&
     (isCoinListUser ||

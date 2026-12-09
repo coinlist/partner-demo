@@ -20,8 +20,8 @@ export type OfferCheckoutUiState = {
   /** Buy deposits into the asset. Sell redeems a holding of it. */
   side: OrderBookSide;
   /**
-   * The option to order, sent for token sales, Ondo swaps and Centrifuge
-   * vaults. Superstate and a Centrifuge redemption ignore it.
+   * The option to order, sent for token sales, Ondo swaps, Centrifuge
+   * vaults, and PAXGy. Superstate and a Centrifuge redemption ignore it.
    */
   optionId: OfferOptionId;
   /** The chain the order executes on: balances, approval and broadcast. */
