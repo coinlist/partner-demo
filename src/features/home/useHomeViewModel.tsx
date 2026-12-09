@@ -15,6 +15,7 @@ export type HomeUiState = {
   ondoOffers: Offer[];
   superstateOffers: Offer[];
   centrifugeOffers: Offer[];
+  paxosOffers: Offer[];
   isEmpty: boolean;
   /**
    * The Nabu token registry, indexed for per-offer lookups; `null` while it
@@ -52,16 +53,19 @@ export function useHomeViewModel(
     );
     const superstateOffers = list.filter((o) => o.type === 'superstate::swap');
     const centrifugeOffers = list.filter((o) => o.type === 'centrifuge::vault');
+    const paxosOffers = list.filter((o) => o.type === 'paxos::swap');
     return {
       tokenSaleOffers,
       ondoOffers,
       superstateOffers,
       centrifugeOffers,
+      paxosOffers,
       isEmpty:
         tokenSaleOffers.length === 0 &&
         ondoOffers.length === 0 &&
         superstateOffers.length === 0 &&
-        centrifugeOffers.length === 0,
+        centrifugeOffers.length === 0 &&
+        paxosOffers.length === 0,
       registry,
     };
   }, [offers, registry]);

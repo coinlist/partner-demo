@@ -46,8 +46,9 @@ export function OfferRequirementsCard({
   const [confirmed, setConfirmed] = useState(!hasChoice);
   const selectedOption = options.find((opt) => opt.id === selectedOptionId);
   const showRequirements = !hasChoice || confirmed;
-  // The SDK's token-sale claim has no check for a wallet session, which would
-  // read as an error card, so a wallet session claims on a vault only.
+  // A wallet session claims on a vault only: the SDK's token-sale claim has no
+  // check for a wallet session, which would read as an error card, and PAXGy
+  // trades for CoinList users only.
   const showClaim =
     claimableOffer &&
     (isCoinListUser ||

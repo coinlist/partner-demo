@@ -101,6 +101,22 @@ export function HomeView({ state, onEvent }: Props) {
                 ))}
               </OfferSection>
             ) : null}
+
+            {state.paxosOffers.length > 0 ? (
+              <OfferSection
+                title="Gold Yield from Paxos"
+                description="PAXGy is a gold-backed yield token from Paxos, bought with PAXG. A buy settles at once. A sell places a withdrawal order, and Paxos pays it out in PAXG once it processes the order."
+                docsHref="https://docs.passage.coinlist.co/use-cases/yield"
+              >
+                {state.paxosOffers.map((offer) => (
+                  <OfferSaleCard
+                    key={offer.id.toString()}
+                    offer={OfferSaleCardUi.fromOffer(offer, tokenOf(offer))}
+                    onClick={() => onOfferClick(offer)}
+                  />
+                ))}
+              </OfferSection>
+            ) : null}
           </div>
         )}
       </div>
