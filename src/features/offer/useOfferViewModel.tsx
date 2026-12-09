@@ -124,8 +124,8 @@ export type OfferCheckoutState =
       /**
        * The option the page shows as selected: the user's pick, otherwise the
        * offer's first. Token sales, Ondo swaps, Centrifuge vaults, and PAXGy
-       * all send it with the order. An offer with no options has nothing to order, so
-       * the checkout stays closed.
+       * all send it with the order. An offer with no options has nothing to
+       * order, so the checkout stays closed.
        */
       optionId: OfferOptionId;
     };
