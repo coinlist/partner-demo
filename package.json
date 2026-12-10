@@ -41,5 +41,8 @@
     "@x402/svm": "^2.28.0",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "zod@<4.6.6": "^4.6.6"
   }
 }
